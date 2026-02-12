@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment</title>
+</head>
+<body>
+
+<h3>Select Department</h3>
+
+<select id="department">
+    <option value="">-- Select Department --</option>
+    {% for s in specialities %}
+        <option value="{{ s.id }}">{{ s.department }}</option>
+    {% endfor %}
+</select>
+
+<h3>Select Doctor</h3>
+
+<select id="doctor">
+    <option value="">-- Select Doctor --</option>
+</select>
+
+<script>
+document.getElementById("department").addEventListener("change", function () {
+    const deptId = this.value;
+    const doctorSelect = document.getElementById("doctor");
+
+    if (!deptId) {
+        doctorSelect.innerHTML = '<option>-- Select Doctor --</option>';
+        return;
+    }
+
+    fetch(`/get-doctors/?department_id=${deptId}`)
+        .then(response => response.json())
+        .then(data => {
+            doctorSelect.innerHTML = '<option>-- Select Doctor --</option>';
+            data.forEach(d => {
+                doctorSelect.innerHTML +=
+                    `<option value="${d.id}">${d.name}</option>`;
+            });
+        });
+});
+</script>
+
+</body>
+</html>

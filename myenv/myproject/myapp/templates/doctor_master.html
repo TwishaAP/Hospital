@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Master</title>
+</head>
+<body>
+    <h2>Doctor List</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Doctor Name</th>
+            <th>Department</th>
+        </tr>
+
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.doctor_name }}</td>
+            <td>{{ doctor.department }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No doctors available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

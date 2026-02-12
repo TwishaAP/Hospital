@@ -1,0 +1,21 @@
+<h2>Doctor List</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Phone</th>
+        <th>Email</th>
+    </tr>
+
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.name }}</td>
+        <td>{{ doctor.department }}</td>
+        <td>{{ doctor.phone }}</td>
+
+        <td>{{ doctor.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
